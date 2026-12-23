@@ -1,0 +1,72 @@
+@media (pointer: fine) {
+
+  body,
+  a,
+  button,
+  [role='button'],
+  input,
+  select,
+  textarea {
+    cursor: none !important;
+  }
+}
+
+.tile-cursor-dot,
+.tile-cursor-frame {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.tile-cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--orange-brand, #f27405);
+  border-radius: 1px;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.tile-cursor-frame {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--orange-brand, #f27405);
+  border-radius: 4px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  transition:
+    width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
+  box-shadow: 0 0 12px rgba(242, 116, 5, 0.18);
+}
+
+.tile-cursor-frame.is-hovering {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  background-color: rgba(242, 116, 5, 0.1);
+  border-color: #f27405;
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.tile-cursor-frame.is-pressed {
+  width: 22px;
+  height: 22px;
+  background-color: rgba(242, 116, 5, 0.25);
+}
+
+@media (pointer: coarse),
+(hover: none) {
+
+  .tile-cursor-dot,
+  .tile-cursor-frame {
+    display: none !important;
+  }
+}
